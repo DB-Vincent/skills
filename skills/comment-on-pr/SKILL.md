@@ -8,13 +8,7 @@ description: Use when the user asks to leave comments on PRs
 Before posting, check the entire comment, including quoted text and
 attachments, for secrets and private details.
 
-Keep the attribution inside the note and the actual reply outside it. Do not add a horizontal rule,
-Setext underline, heading, signature footer, or a second attribution.
-
-Apply this format to top-level PR comments, inline review comments, replies to
-bots or reviewers, and written explanations used before resolving or
-dismissing feedback. Do not add it to PR descriptions, commit messages, or text
-the user explicitly asked to post verbatim without attribution.
+Post the comment as the reply alone, with no attribution line or signature.
 
 Write the comment itself in a direct style:
 
