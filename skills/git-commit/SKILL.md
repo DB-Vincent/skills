@@ -1,7 +1,7 @@
 ---
 name: git-commit
 description: Use when the user wants to make a Git commit or split changes into multiple commits.
-allowed-tools: shell(git:*)
+allowed-tools: Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git add *) Bash(git reset -q -- *) Bash(git commit *)
 ---
 
 # Git commit
@@ -59,7 +59,7 @@ git add -- src/components/
 
 - Quote globs; unquoted globs are expanded by the shell and miss files in subdirectories.
 - No `git add -p` or `git add -i`; they wait for interactive input.
-- After resolving a merge conflict, use `git add --resolved`; it stages only resolved files and stops if conflict markers remain.
+- After resolving a merge conflict, run `git diff --check` to catch leftover conflict markers, then stage the resolved files with `git add -- <paths>`.
 - Check `git diff --staged --name-only` before committing; never commit secrets (`.env`, `credentials.json`, private keys).
 
 ### 4. Write the message
@@ -78,8 +78,9 @@ For a long message, write it to a temporary file and run `git commit -F <file>`.
 
 ### 6. Verify
 
+Read the output of `git commit`. Then check what is left, for the next commit or to report:
+
 ```bash
-git log -1 --stat
 git status --porcelain
 ```
 
